@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import Button from "./Button";
 import { company } from "@/content/site";
@@ -10,12 +11,21 @@ const lines = ["WE CREATE.", "CAPTURE.", "CONNECT.", "SECURE."];
 export default function Hero() {
   return (
     <section className="relative -mt-16 flex min-h-screen items-center overflow-hidden bg-bg noise">
+      <Image
+        src="/hero-portrait.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="pointer-events-none absolute inset-0 object-cover object-top opacity-60"
+        aria-hidden="true"
+      />
       <ApertureField />
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 35%, rgba(8,10,13,0) 0%, rgba(8,10,13,0.6) 65%, rgba(8,10,13,0.96) 100%)",
+            "radial-gradient(ellipse at 50% 35%, rgba(8,10,13,0.35) 0%, rgba(8,10,13,0.75) 65%, rgba(8,10,13,0.97) 100%)",
         }}
         aria-hidden="true"
       />

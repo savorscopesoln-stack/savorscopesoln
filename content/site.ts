@@ -228,6 +228,22 @@ export const projects: Project[] = [
     url: "https://asumbi-website.vercel.app/",
     image: "/asumbi-ttc-screenshot.png",
   },
+  {
+    slug: "asumbi-smart-campus",
+    title: "Asumbi TTC Smart Campus",
+    pillar: "digital",
+    category: "Web Application / School Management System",
+    description:
+      "A school management dashboard (EduAdmin) for Asumbi Teachers Training College — student, teacher, marks, attendance and graduation records in one live system.",
+    challenge:
+      "Alongside its public website, Asumbi TTC needed an internal system to manage students, teachers, marks, attendance, meals and graduation records without juggling spreadsheets.",
+    approach:
+      "We built a dashboard-driven management system with modules for registration, students, teachers, marks, assessments, reports, attendance and graduation, plus a data manager for bulk uploads via templates.",
+    solutionSummary:
+      "A live school management dashboard covering students, teachers, marks, attendance, meals and graduation records, with bulk data import/export.",
+    url: "https://asumbi.vercel.app",
+    image: "/asumbi-smartcampus-screenshot.png",
+  },
 ];
 
 // Placeholder portfolio slots for the two pillars without a confirmed public
