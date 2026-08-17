@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import FinalCTA from "@/components/FinalCTA";
 import PillarDetail from "@/components/PillarDetail";
+import AIDemo from "@/components/AIDemo";
 import { pillars } from "@/content/site";
 
 const pillar = pillars.find((p) => p.key === "digital")!;
@@ -18,6 +19,7 @@ export default function DigitalPage() {
     <main>
       <Header />
       <PillarDetail pillar={pillar} />
+      <AIDemo />
       <FinalCTA />
       <Footer />
       <WhatsAppButton message={`Hi SavorScope, I'd like to enquire about your ${pillar.name} services.`} />

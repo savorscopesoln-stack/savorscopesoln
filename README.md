@@ -2,6 +2,49 @@
 
 Next.js 15 (App Router) + Tailwind CSS + TypeScript.
 
+## This session: Streaming AI-answer demo integrated
+
+Added `components/ui/streaming-text.tsx` — an animated, self-looping demo of a
+streaming AI-answer UI (words resolving in, an inline source citation, action
+icons, an expandable source list, follow-up prompts) — wired into the
+**Digital** services page (`app/services/digital/page.tsx`) via a new
+`components/AIDemo.tsx` wrapper, under the heading "An example of what we build".
+
+Notes on how it was adapted into this codebase, since it wasn't handed a
+shadcn/Tailwind-4 project to begin with:
+
+- **No shadcn structure existed** (no `components.json`, no `components/ui`).
+  Created `components/ui/` per convention and placed the component there,
+  rather than skipping the folder — keeps the door open if more shadcn-style
+  components get added later, and matches what any shadcn CLI tooling expects.
+- **Project is Tailwind 3.4.4, not Tailwind 4** — skipped the `@import
+  "tailwindcss"` / `@import "tw-animate-css"` lines from the original snippet
+  (this project already has `@tailwind base/components/utilities` from setup)
+  and added the three keyframes as plain CSS in `app/globals.css` instead.
+- **Color tokens were scoped, not merged into `:root`.** The component ships
+  its own light "product UI" palette (`--ink`, `--surface`, `--inset`, etc.)
+  which would clash with this site's dark `#080A0D` / lime `#B7F34A` theme if
+  applied globally — most importantly, its `--surface: #ffffff` would have
+  collided with this project's existing dark `surface` color token. Scoped
+  everything under `.streaming-text-scope` in `globals.css` instead, and the
+  component's custom utility names (`bg-inset`, `text-ink`, `shadow-hairline`,
+  etc.) were converted to Tailwind arbitrary-value syntax (`bg-[var(--inset)]`)
+  so nothing needed registering in `tailwind.config.ts` at all.
+- **Presented as a framed mockup**, not a raw drop-in — `AIDemo.tsx` wraps it
+  in a card with macOS-style window chrome and a "live preview" label, the
+  same way product screenshots stay in their own light chrome on a dark
+  marketing page, rather than the light UI fighting the page's dark theme.
+- **Fixed two invalid Tailwind classes** in the original snippet: `h-4.5` and
+  `max-w-95` aren't on Tailwind's default spacing scale (it jumps 4 → 5, and
+  there's no 95 step) — changed to `h-[18px]` and `max-w-sm` respectively.
+- **Next.js bumped 15.5.9 → 15.5.23** to pick up the July 2026 security
+  patches. One remaining `npm audit` finding (a `sharp`/libvips CVE) only
+  resolves by moving to Next 16, a breaking major-version change — left as a
+  follow-up rather than forced silently.
+
+Verified: `npm install` and `npm run build` both pass cleanly (16 routes,
+including `/services/digital`).
+
 ## Design direction: kuemmerlein.de
 
 The visual language was rebuilt to closely mirror
@@ -28,6 +71,7 @@ The visual language was rebuilt to closely mirror
   secondary calls to action, matching Kümmerlein's underlined
   "Mehr erfahren →" links.
 - The real Korista homepage screenshot supplied this session now replaces
+
   the previous "screenshot pending" placeholder in `FeaturedProject.tsx`
   (`public/korista-screenshot.png`), and the SavorScope Soln logo now
   appears in the header and footer (`public/logo.png`).
